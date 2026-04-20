@@ -1,0 +1,258 @@
+### ======================================================
+### TP4 - Programación IV - TUPaD
+### REST Client (VS Code extension: humao.rest-client)
+### Base URL: http://localhost:8000
+### ======================================================
+
+@baseUrl = http://localhost:8000
+
+
+### =============== CATEGORÍAS ===============
+
+### Listar todas las categorías
+GET {{baseUrl}}/categorias/
+Accept: application/json
+
+
+### Crear categoría raíz
+POST {{baseUrl}}/categorias/
+Content-Type: application/json
+
+{
+  "nombre": "Comidas",
+  "descripcion": "Categoría principal de comidas",
+  "imagen_url": "https://ejemplo.com/comidas.jpg",
+  "parent_id": null
+}
+
+
+### Crear subcategoría (con parent_id)
+POST {{baseUrl}}/categorias/
+Content-Type: application/json
+
+{
+  "nombre": "Pizzas",
+  "descripcion": "Pizzas artesanales con masa fresca",
+  "imagen_url": "https://ejemplo.com/pizzas.jpg",
+  "parent_id": 1
+}
+
+
+### Crear otra subcategoría
+POST {{baseUrl}}/categorias/
+Content-Type: application/json
+
+{
+  "nombre": "Hamburguesas",
+  "descripcion": "Hamburguesas gourmet con ingredientes frescos",
+  "imagen_url": null,
+  "parent_id": 1
+}
+
+
+### Obtener categoría por id
+GET {{baseUrl}}/categorias/1
+Accept: application/json
+
+
+### Actualizar categoría
+PUT {{baseUrl}}/categorias/2
+Content-Type: application/json
+
+{
+  "nombre": "Pizzas Premium",
+  "descripcion": "Pizzas artesanales con masa madre",
+  "imagen_url": "https://ejemplo.com/pizza-premium.jpg",
+  "parent_id": 1
+}
+
+
+### Eliminar categoría (soft delete)
+DELETE {{baseUrl}}/categorias/3
+
+
+### =============== INGREDIENTES ===============
+
+### Listar todos los ingredientes
+GET {{baseUrl}}/ingredientes/
+Accept: application/json
+
+
+### Crear ingrediente
+POST {{baseUrl}}/ingredientes/
+Content-Type: application/json
+
+{
+  "nombre": "Mozzarella",
+  "descripcion": "Queso mozzarella fresco",
+  "es_alergeno": false
+}
+
+
+### Crear ingrediente alérgeno
+POST {{baseUrl}}/ingredientes/
+Content-Type: application/json
+
+{
+  "nombre": "Gluten",
+  "descripcion": "Presente en la masa de pizza",
+  "es_alergeno": true
+}
+
+
+### Crear ingrediente
+POST {{baseUrl}}/ingredientes/
+Content-Type: application/json
+
+{
+  "nombre": "Tomate",
+  "descripcion": "Salsa de tomate casera",
+  "es_alergeno": false
+}
+
+
+### Obtener ingrediente por id
+GET {{baseUrl}}/ingredientes/1
+Accept: application/json
+
+
+### Actualizar ingrediente
+PUT {{baseUrl}}/ingredientes/1
+Content-Type: application/json
+
+{
+  "nombre": "Mozzarella DOP",
+  "descripcion": "Queso mozzarella con denominación de origen",
+  "es_alergeno": false
+}
+
+
+### Eliminar ingrediente
+DELETE {{baseUrl}}/ingredientes/3
+
+
+### =============== PRODUCTOS ===============
+
+### Listar todos los productos
+GET {{baseUrl}}/productos/
+Accept: application/json
+
+
+### Crear producto
+POST {{baseUrl}}/productos/
+Content-Type: application/json
+
+{
+  "nombre": "Pizza Muzzarella",
+  "descripcion": "Pizza clásica con abundante mozzarella",
+  "precio_base": 4500.00,
+  "imagenes_url": [
+    "https://ejemplo.com/pizza1.jpg",
+    "https://ejemplo.com/pizza2.jpg"
+  ],
+  "stock_cantidad": 50,
+  "disponible": true
+}
+
+
+### Crear otro producto
+POST {{baseUrl}}/productos/
+Content-Type: application/json
+
+{
+  "nombre": "Hamburguesa Clásica",
+  "descripcion": "Carne, lechuga, tomate y queso cheddar",
+  "precio_base": 5200.00,
+  "imagenes_url": ["https://ejemplo.com/burger.jpg"],
+  "stock_cantidad": 30,
+  "disponible": true
+}
+
+
+### Obtener producto por id
+GET {{baseUrl}}/productos/1
+Accept: application/json
+
+
+### Actualizar producto
+PUT {{baseUrl}}/productos/1
+Content-Type: application/json
+
+{
+  "nombre": "Pizza Muzzarella Grande",
+  "descripcion": "Pizza clásica tamaño familiar",
+  "precio_base": 6800.00,
+  "imagenes_url": ["https://ejemplo.com/pizza-grande.jpg"],
+  "stock_cantidad": 40,
+  "disponible": true
+}
+
+
+### Eliminar producto (soft delete)
+DELETE {{baseUrl}}/productos/2
+
+
+### =============== PRODUCTO-CATEGORÍA ===============
+
+### Listar todas las asociaciones
+GET {{baseUrl}}/producto-categoria/
+Accept: application/json
+
+
+### Asociar producto con categoría (como principal)
+POST {{baseUrl}}/producto-categoria/
+Content-Type: application/json
+
+{
+  "producto_id": 1,
+  "categoria_id": 2,
+  "es_principal": true
+}
+
+
+### Asociar otro producto con categoría
+POST {{baseUrl}}/producto-categoria/
+Content-Type: application/json
+
+{
+  "producto_id": 2,
+  "categoria_id": 3,
+  "es_principal": true
+}
+
+
+### Eliminar asociación producto-categoría
+DELETE {{baseUrl}}/producto-categoria/2/3
+
+
+### =============== PRODUCTO-INGREDIENTE ===============
+
+### Listar ingredientes de un producto
+GET {{baseUrl}}/producto-ingrediente/1
+Accept: application/json
+
+
+### Asociar ingrediente a producto (removible)
+POST {{baseUrl}}/producto-ingrediente/
+Content-Type: application/json
+
+{
+  "producto_id": 1,
+  "ingrediente_id": 1,
+  "es_removible": true
+}
+
+
+### Asociar ingrediente no removible (alérgeno en masa)
+POST {{baseUrl}}/producto-ingrediente/
+Content-Type: application/json
+
+{
+  "producto_id": 1,
+  "ingrediente_id": 2,
+  "es_removible": false
+}
+
+
+### Quitar ingrediente de producto
+DELETE {{baseUrl}}/producto-ingrediente/1/2
